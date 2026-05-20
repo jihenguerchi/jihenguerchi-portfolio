@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jihen Guerchi — Ingénieure Systèmes Électriques</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#0BDA8F;--gd:#07B070;--gdd:#056647;
+  --bg:#0A0A0A;--bg2:#111111;--bg3:#181818;--bg4:#222222;
+  --white:#FFFFFF;--gray:#888;--gray2:#555;--gray3:#333;
+  --text:#E8E8E8;--textd:#999;
+  --accent:#FFE566;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::selection{background:var(--g);color:#000}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--gd)}
+
+/* ─ LOADER ─ */
+#loader{
+  position:fixed;inset:0;z-index:9999;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+  transition:opacity 0.6s ease,visibility 0.6s;
+}
+#loader.done{opacity:0;visibility:hidden}
+.loader-name{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:0.2em;color:var(--g);text-transform:uppercase}
+.loader-bar-wrap{width:200px;height:2px;background:var(--bg3)}
+.loader-bar{height:100%;background:var(--g);width:0%;transition:width 0.05s}
+
+/* ─ CURSOR ─ */
+.cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--g);pointer-events:none;z-index:8000;transform:translate(-50%,-50%);transition:transform 0.08s,width 0.3s,height 0.3s,opacity 0.3s;mix-blend-mode:exclusion}
+.cur-ring{position:fixed;width:40px;height:40px;border-radius:50%;border:1px solid rgba(11,218,143,0.4);pointer-events:none;z-index:7999;transform:translate(-50%,-50%);transition:all 0.14s ease}
+.cur-ring.hov{width:60px;height:60px;border-color:var(--g);opacity:0.7}
+
+/* ─ NAV ─ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.5rem 4rem;
+  transition:all 0.4s;
+}
+nav.sticky{
+  background:rgba(10,10,10,0.9);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bg3);
+  padding:1rem 4rem;
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;
+  letter-spacing:0.05em;color:var(--white);text-decoration:none;
+  display:flex;align-items:center;gap:0.6rem;
+}
+.nav-logo-dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.nav-menu{display:flex;gap:0.25rem;list-style:none}
+.nav-menu a{
+  font-size:0.82rem;font-weight:400;color:var(--gray);
+  text-decoration:none;padding:0.5rem 0.9rem;border-radius:6px;
+  letter-spacing:0.04em;transition:color 0.2s,background 0.2s;
+}
+.nav-menu a:hover{color:var(--white);background:var(--bg3)}
+.nav-cta-btn{
+  font-size:0.82rem;font-weight:500;color:var(--bg);background:var(--g);
+  text-decoration:none;padding:0.55rem 1.3rem;border-radius:6px;
+  letter-spacing:0.03em;transition:opacity 0.2s;
+}
+.nav-cta-btn:hover{opacity:0.85}
+.progress-line{position:fixed;top:0;left:0;height:2px;background:var(--g);z-index:600;width:0%}
+
+/* ─ HERO ─ */
+#hero{
+  min-height:100vh;padding:10rem 4rem 6rem;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg-text{
+  position:absolute;bottom:-0.1em;right:-0.05em;
+  font-family:'Syne',sans-serif;font-size:22vw;font-weight:800;
+  color:transparent;-webkit-text-stroke:1px var(--bg3);
+  line-height:1;pointer-events:none;user-select:none;
+  letter-spacing:-0.04em;z-index:0;
+}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--g);border:1px solid rgba(11,218,143,0.25);
+  padding:0.45rem 1.1rem;border-radius:4px;margin-bottom:2.5rem;
+}
+.htag-dot{width:6px;height:6px;border-radius:50%;background:var(--g);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+h1.hero-h{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3.5rem,8vw,7rem);
+  line-height:0.95;letter-spacing:-0.04em;font-weight:800;
+  color:var(--white);margin-bottom:0.2em;
+}
+h1.hero-h .line2{color:var(--g);display:block}
+.hero-sub{
+  font-size:clamp(1rem,1.8vw,1.2rem);font-weight:300;color:var(--gray);
+  max-width:520px;line-height:1.75;margin:1.75rem 0 3rem;
+}
+.hero-actions{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.btn-g{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  background:var(--g);color:#000;
+  padding:0.9rem 2.2rem;border-radius:8px;
+  text-decoration:none;font-size:0.92rem;font-weight:600;
+  transition:transform 0.2s,box-shadow 0.2s;letter-spacing:0.01em;
+}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(11,218,143,0.25)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  color:var(--gray);padding:0.9rem 2.2rem;border-radius:8px;
+  text-decoration:none;font-size:0.92rem;font-weight:400;
+  border:1px solid var(--bg3);transition:color 0.2s,border-color 0.2s;
+}
+.btn-ghost:hover{color:var(--white);border-color:var(--gray2)}
+.hero-stats{
+  display:flex;gap:3rem;margin-top:5rem;
+  border-top:1px solid var(--bg3);padding-top:2.5rem;
+}
+.hstat-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--white);line-height:1}
+.hstat-label{font-size:0.8rem;color:var(--gray);margin-top:0.4rem;letter-spacing:0.04em}
+
+/* ─ SCROLL INDICATOR ─ */
+.scroll-ind{
+  position:absolute;bottom:3rem;left:4rem;
+  display:flex;align-items:center;gap:1rem;
+  font-size:0.75rem;color:var(--gray2);letter-spacing:0.1em;text-transform:uppercase;
+}
+.scroll-line{width:60px;height:1px;background:var(--gray2)}
+
+/* ─ SECTION BASE ─ */
+section:not(#hero){padding:7rem 4rem}
+.s-inner{max-width:1100px;margin:0 auto}
+.s-label{
+  display:flex;align-items:center;gap:1rem;margin-bottom:1rem;
+  font-size:0.72rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--g);
+}
+.s-label-line{flex:1;max-width:40px;height:1px;background:var(--g)}
+h2.s-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:800;letter-spacing:-0.03em;color:var(--white);
+  line-height:1.05;margin-bottom:3.5rem;
+}
+h2.s-title em{color:var(--g);font-style:normal}
+
+/* ─ ABOUT / À PROPOS ─ */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.about-text p{font-size:1rem;font-weight:300;color:var(--gray);line-height:1.85;margin-bottom:1.25rem}
+.about-text p strong{color:var(--white);font-weight:500}
+.about-text p .hl{color:var(--g)}
+.about-right{}
+.skill-meter-list{display:flex;flex-direction:column;gap:1.5rem}
+.sm-item{}
+.sm-header{display:flex;justify-content:space-between;margin-bottom:0.5rem}
+.sm-name{font-size:0.88rem;font-weight:400;color:var(--text)}
+.sm-pct{font-size:0.82rem;color:var(--g);font-weight:500}
+.sm-track{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.sm-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gdd),var(--g));transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.about-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:2rem}
+.atag{
+  font-size:0.8rem;padding:0.4rem 1rem;border-radius:4px;
+  background:var(--bg3);color:var(--gray);border:1px solid var(--bg4);
+  transition:all 0.2s;
+}
+.atag:hover{background:rgba(11,218,143,0.08);color:var(--g);border-color:rgba(11,218,143,0.2)}
+
+/* ─ PROJETS ─ */
+#projets{background:var(--bg)}
+.projects-list{display:flex;flex-direction:column;gap:2px}
+.proj-item{
+  display:grid;grid-template-columns:80px 1fr 220px;gap:2.5rem;align-items:center;
+  padding:2.5rem 0;border-bottom:1px solid var(--bg3);
+  transition:background 0.2s;cursor:default;
+  position:relative;
+}
+.proj-item::after{
+  content:'';position:absolute;left:0;right:0;top:0;bottom:0;
+  background:rgba(11,218,143,0.02);opacity:0;transition:opacity 0.3s;
+  pointer-events:none;
+}
+.proj-item:hover::after{opacity:1}
+.proj-num{
+  font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;
+  color:var(--bg3);line-height:1;transition:color 0.3s;
+}
+.proj-item:hover .proj-num{color:rgba(11,218,143,0.15)}
+.proj-body{}
+.proj-year{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--g);font-weight:500;margin-bottom:0.5rem}
+.proj-title{
+  font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:700;
+  color:var(--white);margin-bottom:0.6rem;letter-spacing:-0.02em;
+  transition:color 0.2s;
+}
+.proj-item:hover .proj-title{color:var(--g)}
+.proj-org{font-size:0.82rem;color:var(--gray2);margin-bottom:0.75rem}
+.proj-desc{font-size:0.88rem;color:var(--gray);line-height:1.7;font-weight:300;max-width:480px}
+.proj-right{display:flex;flex-direction:column;gap:0.5rem;align-items:flex-end}
+.proj-stack{display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:flex-end}
+.pstack{
+  font-size:0.73rem;padding:0.3rem 0.7rem;border-radius:4px;
+  background:var(--bg3);color:var(--gray2);border:1px solid var(--bg4);
+  letter-spacing:0.02em;
+}
+.proj-type{font-size:0.72rem;color:var(--gray2);letter-spacing:0.08em;text-transform:uppercase;margin-top:0.5rem}
+
+/* ─ COMPÉTENCES ─ */
+#competences{background:var(--bg2)}
+.skills-mega{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.sk-card{
+  background:var(--bg3);border-radius:12px;padding:2rem;
+  border:1px solid var(--bg4);transition:border-color 0.3s,transform 0.3s;
+}
+.sk-card:hover{border-color:rgba(11,218,143,0.2);transform:translateY(-4px)}
+.sk-card-icon{font-size:1.8rem;margin-bottom:1rem}
+.sk-card-title{
+  font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;
+  color:var(--white);margin-bottom:0.4rem;letter-spacing:-0.01em;
+}
+.sk-card-sub{font-size:0.78rem;color:var(--gray2);margin-bottom:1.25rem;line-height:1.5}
+.sk-chips{display:flex;flex-wrap:wrap;gap:0.4rem}
+.sk-chip{
+  font-size:0.75rem;padding:0.3rem 0.7rem;border-radius:4px;
+  color:var(--gray);border:1px solid var(--bg4);background:var(--bg2);
+}
+
+/* Soft skills row */
+.soft-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;
+  margin-top:2rem;
+}
+.soft-card{
+  background:var(--bg3);border-radius:10px;padding:1.5rem 1.25rem;text-align:center;
+  border:1px solid var(--bg4);
+}
+.soft-icon{font-size:1.5rem;margin-bottom:0.5rem}
+.soft-title{font-size:0.82rem;font-weight:500;color:var(--text);margin-bottom:0.25rem}
+.soft-desc{font-size:0.75rem;color:var(--gray2);line-height:1.5}
+
+/* ─ PARCOURS (Timeline) ─ */
+#parcours{background:var(--bg)}
+.timeline-wrap{max-width:800px;position:relative}
+.tl-line{position:absolute;left:18px;top:6px;bottom:0;width:1px;background:var(--bg3)}
+.tl-entry{
+  display:grid;grid-template-columns:40px 1fr;gap:2rem;
+  margin-bottom:3.5rem;position:relative;
+}
+.tl-dot{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--bg3);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg2);font-size:0.9rem;flex-shrink:0;
+  transition:border-color 0.3s;position:relative;z-index:1;
+}
+.tl-entry:hover .tl-dot{border-color:var(--g)}
+.tl-content{}
+.tl-period{
+  display:inline-block;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--g);font-weight:500;margin-bottom:0.5rem;
+}
+.tl-title{
+  font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;
+  color:var(--white);margin-bottom:0.25rem;letter-spacing:-0.02em;
+}
+.tl-where{font-size:0.82rem;color:var(--gray);margin-bottom:0.75rem}
+.tl-bullets{list-style:none;display:flex;flex-direction:column;gap:0.4rem}
+.tl-bullets li{
+  font-size:0.85rem;color:var(--gray2);padding-left:1.1rem;position:relative;line-height:1.65;
+}
+.tl-bullets li::before{content:'▸';position:absolute;left:0;color:var(--g);font-size:0.7rem;top:0.1rem}
+.tl-badges{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.85rem}
+.tl-badge{
+  font-size:0.72rem;padding:0.25rem 0.65rem;border-radius:4px;
+  background:rgba(11,218,143,0.06);color:rgba(11,218,143,0.7);
+  border:1px solid rgba(11,218,143,0.12);
+}
+
+/* ─ FORMATION ─ */
+#formation{background:var(--bg2)}
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.edu-card{
+  background:var(--bg3);border-radius:12px;padding:2rem;
+  border:1px solid var(--bg4);position:relative;overflow:hidden;
+  transition:border-color 0.3s,transform 0.3s;
+}
+.edu-card:hover{border-color:rgba(11,218,143,0.2);transform:translateY(-5px)}
+.edu-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gdd),var(--g),transparent);
+}
+.edu-flag{font-size:1.5rem;margin-bottom:1rem}
+.edu-year{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--g);font-weight:500;margin-bottom:0.6rem}
+.edu-degree{font-family:'Syne',sans-serif;font-size:0.98rem;font-weight:700;color:var(--white);margin-bottom:0.4rem;line-height:1.3;letter-spacing:-0.01em}
+.edu-school{font-size:0.82rem;color:var(--gray);margin-bottom:0.3rem}
+.edu-city{font-size:0.78rem;color:var(--gray2)}
+.edu-award{
+  display:inline-flex;align-items:center;gap:0.5rem;margin-top:1rem;
+  background:rgba(255,229,102,0.08);color:var(--accent);
+  font-size:0.75rem;font-weight:500;padding:0.35rem 0.8rem;
+  border-radius:4px;border:1px solid rgba(255,229,102,0.15);
+}
+
+/* certs */
+.certs-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+.cert-card{
+  background:var(--bg3);border-radius:10px;padding:1.5rem;
+  border:1px solid var(--bg4);display:flex;flex-direction:column;gap:0.75rem;
+  transition:border-color 0.3s;
+}
+.cert-card:hover{border-color:rgba(11,218,143,0.2)}
+.cert-ico{font-size:1.8rem}
+.cert-name{font-size:0.82rem;font-weight:500;color:var(--text);line-height:1.3}
+.cert-by{font-size:0.73rem;color:var(--gray2)}
+
+/* langues */
+.lang-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+.lang-card{
+  background:var(--bg3);border-radius:10px;padding:1.5rem;
+  border:1px solid var(--bg4);text-align:center;
+  transition:border-color 0.3s,transform 0.3s;
+}
+.lang-card:hover{border-color:rgba(11,218,143,0.2);transform:translateY(-3px)}
+.lang-f{font-size:2rem;margin-bottom:0.75rem}
+.lang-n{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:0.2rem}
+.lang-l{font-size:0.75rem;color:var(--g);font-weight:500;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem}
+.lang-dots{display:flex;justify-content:center;gap:4px}
+.ld{width:18px;height:3px;border-radius:2px;background:var(--bg4)}
+.ld.on{background:var(--g)}
+
+/* ─ CONTACT ─ */
+#contact{background:var(--bg);border-top:1px solid var(--bg3)}
+.contact-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:7rem;align-items:start}
+.contact-left h2{
+  font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:800;color:var(--white);line-height:1;letter-spacing:-0.04em;margin-bottom:1.5rem;
+}
+.contact-left h2 span{color:var(--g)}
+.contact-left p{font-size:0.95rem;color:var(--gray);font-weight:300;line-height:1.8;max-width:400px;margin-bottom:2.5rem}
+.contact-avail{
+  display:inline-flex;align-items:center;gap:0.75rem;
+  background:rgba(11,218,143,0.06);border:1px solid rgba(11,218,143,0.15);
+  padding:1rem 1.5rem;border-radius:8px;margin-bottom:1.5rem;
+}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:var(--g);animation:blink 1.5s infinite}
+.avail-text{}
+.avail-title{font-size:0.85rem;font-weight:500;color:var(--g);margin-bottom:0.1rem}
+.avail-sub{font-size:0.75rem;color:rgba(11,218,143,0.5)}
+.contact-links{display:flex;flex-direction:column;gap:0.75rem}
+.cl-link{
+  display:flex;align-items:center;gap:1.25rem;
+  text-decoration:none;padding:1.25rem 1.5rem;
+  background:var(--bg2);border-radius:10px;border:1px solid var(--bg3);
+  transition:border-color 0.2s,background 0.2s,transform 0.2s;
+}
+.cl-link:hover{border-color:rgba(11,218,143,0.2);background:rgba(11,218,143,0.04);transform:translateX(6px)}
+.cl-ico{width:42px;height:42px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cl-label{font-size:0.7rem;color:var(--gray2);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.2rem}
+.cl-val{font-size:0.9rem;color:var(--text);font-weight:400}
+.cl-arrow{margin-left:auto;color:var(--gray2);font-size:0.9rem;transition:transform 0.2s}
+.cl-link:hover .cl-arrow{transform:translateX(4px);color:var(--g)}
+
+/* interests */
+.contact-right{}
+.int-section{}
+.int-title{font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray2);margin-bottom:1rem}
+.int-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem}
+.int-tag{
+  font-size:0.8rem;padding:0.45rem 1rem;border-radius:6px;
+  background:var(--bg2);color:var(--gray);border:1px solid var(--bg3);
+  transition:all 0.2s;cursor:default;
+}
+.int-tag:hover{background:rgba(11,218,143,0.08);color:var(--g);border-color:rgba(11,218,143,0.2)}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.val-card{
+  background:var(--bg2);border:1px solid var(--bg3);border-radius:8px;
+  padding:1.25rem;transition:border-color 0.2s;
+}
+.val-card:hover{border-color:rgba(11,218,143,0.15)}
+.val-icon{font-size:1.2rem;margin-bottom:0.5rem}
+.val-name{font-size:0.82rem;font-weight:500;color:var(--text);margin-bottom:0.2rem}
+.val-desc{font-size:0.75rem;color:var(--gray2);line-height:1.5}
+
+/* ─ FOOTER ─ */
+footer{
+  background:var(--bg);border-top:1px solid var(--bg3);
+  padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;
+}
+.footer-l{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--white);letter-spacing:-0.01em}
+.footer-l span{color:var(--g)}
+.footer-r{font-size:0.78rem;color:var(--gray2)}
+
+/* ─ MARQUEE ─ */
+.marquee-band{overflow:hidden;padding:1.2rem 0;border-top:1px solid var(--bg3);border-bottom:1px solid var(--bg3);background:var(--bg2)}
+.marquee-inner{display:flex;gap:0;animation:marquee 25s linear infinite;width:max-content}
+.marquee-inner:hover{animation-play-state:paused}
+.m-item{
+  display:inline-flex;align-items:center;gap:1rem;
+  padding:0 2rem;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--gray2);white-space:nowrap;
+}
+.m-dot{color:var(--g);font-size:0.5rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─ BACK TO TOP ─ */
+.btt{
+  position:fixed;bottom:2rem;right:2rem;z-index:400;
+  width:44px;height:44px;border-radius:8px;
+  background:var(--bg3);color:var(--g);border:1px solid var(--bg4);
+  cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;opacity:0;pointer-events:none;
+}
+.btt.show{opacity:1;pointer-events:all}
+.btt:hover{background:var(--g);color:#000;transform:translateY(-3px)}
+
+/* ─ REVEAL ─ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ─ RESPONSIVE ─ */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}nav.sticky{padding:0.8rem 1.5rem}
+  .nav-menu{display:none}
+  #hero{padding:8rem 1.5rem 4rem}
+  section:not(#hero){padding:4rem 1.5rem}
+  .about-grid,.contact-wrap{grid-template-columns:1fr;gap:3rem}
+  .proj-item{grid-template-columns:50px 1fr;gap:1.5rem}
+  .proj-right{display:none}
+  .skills-mega{grid-template-columns:1fr 1fr}
+  .soft-row,.certs-row,.lang-row,.edu-grid{grid-template-columns:1fr 1fr}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;padding:1.5rem}
+  .cur,.cur-ring{display:none}
+  .hero-bg-text{font-size:35vw}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-name">Jihen Guerchi</div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+<div class="progress-line" id="prog"></div>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><div class="nav-logo-dot"></div>Jihen Guerchi</a>
+  <ul class="nav-menu">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact" class="nav-cta-btn">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg-text">JG</div>
+  <div class="hero-content">
+    <div class="hero-tag"><span class="htag-dot"></span> Disponible — Octobre 2026 · Île-de-France</div>
+    <h1 class="hero-h">
+      Jihen<br>
+      <span class="line2">Guerchi.</span>
+    </h1>
+    <p class="hero-sub">
+      Ingénieure en systèmes électriques, Smart Grid et IoT industriel. Je conçois des solutions énergétiques intelligentes à la croisée de l'électronique de puissance, des systèmes embarqués et de l'analyse de données.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:jihenguerchi@gmail.com" class="btn-g">Me contacter →</a>
+      <a href="https://github.com/jihenguerchi" target="_blank" class="btn-ghost">GitHub ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hstat-num">5+</div>
+        <div class="hstat-label">Stages & projets</div>
+      </div>
+      <div>
+        <div class="hstat-num">4</div>
+        <div class="hstat-label">Certifications cloud & IA</div>
+      </div>
+      <div>
+        <div class="hstat-num">4</div>
+        <div class="hstat-label">Langues parlées</div>
+      </div>
+      <div>
+        <div class="hstat-num">M2</div>
+        <div class="hstat-label">ENS Paris-Saclay</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind"><div class="scroll-line"></div>Défiler</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-inner" id="mInner">
+    <span class="m-item">Smart Grid <span class="m-dot">✦</span></span>
+    <span class="m-item">Énergie Renouvelable <span class="m-dot">✦</span></span>
+    <span class="m-item">MATLAB / Simulink <span class="m-dot">✦</span></span>
+    <span class="m-item">IoT Industriel <span class="m-dot">✦</span></span>
+    <span class="m-item">STM32 · ESP32 <span class="m-dot">✦</span></span>
+    <span class="m-item">MQTT · LoRa <span class="m-dot">✦</span></span>
+    <span class="m-item">Python · C/C++ <span class="m-dot">✦</span></span>
+    <span class="m-item">AWS · Azure <span class="m-dot">✦</span></span>
+    <span class="m-item">SCADA · Supervision <span class="m-dot">✦</span></span>
+    <span class="m-item">Électronique de puissance <span class="m-dot">✦</span></span>
+    <span class="m-item">Smart Grid <span class="m-dot">✦</span></span>
+    <span class="m-item">Énergie Renouvelable <span class="m-dot">✦</span></span>
+    <span class="m-item">MATLAB / Simulink <span class="m-dot">✦</span></span>
+    <span class="m-item">IoT Industriel <span class="m-dot">✦</span></span>
+    <span class="m-item">STM32 · ESP32 <span class="m-dot">✦</span></span>
+    <span class="m-item">MQTT · LoRa <span class="m-dot">✦</span></span>
+    <span class="m-item">Python · C/C++ <span class="m-dot">✦</span></span>
+    <span class="m-item">AWS · Azure <span class="m-dot">✦</span></span>
+    <span class="m-item">SCADA · Supervision <span class="m-dot">✦</span></span>
+    <span class="m-item">Électronique de puissance <span class="m-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ═══ À PROPOS ═══ -->
+<section id="about">
+  <div class="s-inner">
+    <div class="s-label"><div class="s-label-line"></div>À propos</div>
+    <h2 class="s-title">Ingénieure passionnée par<br>l'<em>énergie de demain</em></h2>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>Formée en <strong>électronique, énergie électrique et automatique</strong>, je me spécialise depuis plusieurs années dans la conception de systèmes énergétiques intelligents. Mon terrain de jeu : le croisement entre le <span class="hl">Smart Grid</span>, l'IoT industriel et l'analyse de données temps réel.</p>
+        <p>Mes expériences m'ont amenée à travailler sur des <strong>systèmes hybrides photovoltaïque-éolien</strong>, des prothèses intelligentes embarquées, des solutions IoT de détection d'incendie, et des réseaux électriques intelligents en supervision SCADA.</p>
+        <p>Actuellement en <strong>Master 2 à l'ENS Paris-Saclay</strong> (Systèmes Électriques pour l'Énergie et la Mobilité), je suis activement à la recherche d'opportunités à partir d'<span class="hl">octobre 2026</span> pour contribuer à des projets à fort impact énergétique.</p>
+        <p>Lauréate du <strong>Prix Présidentiel en Technologie</strong> — Tunisie.</p>
+        <div class="about-tags">
+          <span class="atag">⚡ Systèmes énergétiques</span>
+          <span class="atag">📡 IoT & embarqué</span>
+          <span class="atag">📊 Data énergétique</span>
+          <span class="atag">☀️ ENR & PV</span>
+          <span class="atag">🔋 Stockage batterie</span>
+          <span class="atag">🌐 Smart Grid</span>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="skill-meter-list" id="meterList">
+          <div class="sm-item">
+            <div class="sm-header"><span class="sm-name">MATLAB / Simulink</span><span class="sm-pct">92%</span></div>
+            <div class="sm-track"><div class="sm-fill" style="width:0%" data-w="92%"></div></div>
+          </div>
+          <div class="sm-item">
+            <div class="sm-header"><span class="sm-name">Systèmes embarqués (STM32/ESP32)</span><span class="sm-pct">88%</span></div>
+            <div class="sm-track"><div class="sm-fill" style="width:0%" data-w="88%"></div></div>
+          </div>
+          <div class="sm-item">
+            <div class="sm-header"><span class="sm-name">Python & analyse de données</span><span class="sm-pct">82%</span></div>
+            <div class="sm-track"><div class="sm-fill" style="width:0%" data-w="82%"></div></div>
+          </div>
+          <div class="sm-item">
+            <div class="sm-header"><span class="sm-name">IoT (MQTT, LoRa, ROS)</span><span class="sm-pct">85%</span></div>
+            <div class="sm-track"><div class="sm-fill" style="width:0%" data-w="85%"></div></div>
+          </div>
+          <div class="sm-item">
+            <div class="sm-header"><span class="sm-name">Électronique de puissance</span><span class="sm-pct">80%</span></div>
+            <div class="sm-track"><div class="sm-fill" style="width:0%" data-w="80%"></div></div>
+          </div>
+          <div class="sm-item">
+            <div class="sm-header"><span class="sm-name">Cloud (AWS / Azure)</span><span class="sm-pct">70%</span></div>
+            <div class="sm-track"><div class="sm-fill" style="width:0%" data-w="70%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJETS ═══ -->
+<section id="projets">
+  <div class="s-inner">
+    <div class="s-label"><div class="s-label-line"></div>Projets & Expériences</div>
+    <h2 class="s-title">Ce que j'ai <em>réalisé</em></h2>
+    <div class="projects-list">
+
+      <div class="proj-item reveal">
+        <div class="proj-num">01</div>
+        <div class="proj-body">
+          <div class="proj-year">Mars – Septembre 2026 · Stage</div>
+          <div class="proj-org">Foufusa Engineering & Services — Tunisie / France</div>
+          <div class="proj-title">Contrôle intelligent d'un système énergétique multi-sources</div>
+          <div class="proj-desc">Développement d'un système hybride intelligent intégrant photovoltaïque, éolien et stockage batterie. Implémentation d'algorithmes MPPT et stratégies de régulation du bus DC pour l'optimisation énergétique temps réel dans un contexte Smart Grid.</div>
+        </div>
+        <div class="proj-right">
+          <div class="proj-stack">
+            <span class="pstack">MATLAB</span>
+            <span class="pstack">Simulink</span>
+            <span class="pstack">MPPT</span>
+            <span class="pstack">Smart Grid</span>
+            <span class="pstack">Bus DC</span>
+          </div>
+          <div class="proj-type">Énergie · Simulation</div>
+        </div>
+      </div>
+
+      <div class="proj-item reveal">
+        <div class="proj-num">02</div>
+        <div class="proj-body">
+          <div class="proj-year">2024 · Stage</div>
+          <div class="proj-org">Laboratoire d'Ingénierie des Systèmes de Versailles — France</div>
+          <div class="proj-title">Prothèse intelligente avec supervision temps réel</div>
+          <div class="proj-desc">Conception d'une prothèse intelligente avec interface homme-machine et supervision embarquée. Intégration de capteurs IMU, communication Bluetooth via STM32 et déploiement de protocoles MQTT et LoRa sous ROS pour la transmission de données en temps réel.</div>
+        </div>
+        <div class="proj-right">
+          <div class="proj-stack">
+            <span class="pstack">STM32</span>
+            <span class="pstack">ROS</span>
+            <span class="pstack">MQTT</span>
+            <span class="pstack">LoRa</span>
+            <span class="pstack">IMU</span>
+            <span class="pstack">Bluetooth</span>
+          </div>
+          <div class="proj-type">Embarqué · IoT · Médical</div>
+        </div>
+      </div>
+
+      <div class="proj-item reveal">
+        <div class="proj-num">03</div>
+        <div class="proj-body">
+          <div class="proj-year">2023 · Stage</div>
+          <div class="proj-org">ANME — Agence Nationale pour la Maîtrise de l'Énergie, Tunisie</div>
+          <div class="proj-title">Installation photovoltaïque raccordée réseau 34 kW</div>
+          <div class="proj-desc">Dimensionnement complet et simulation d'une installation PV de 34 kW sous PVsyst. Analyse énergétique approfondie, optimisation des performances et validation technique de la conformité énergétique des équipements.</div>
+        </div>
+        <div class="proj-right">
+          <div class="proj-stack">
+            <span class="pstack">PVsyst</span>
+            <span class="pstack">Photovoltaïque</span>
+            <span class="pstack">ENR</span>
+            <span class="pstack">Audit énergétique</span>
+          </div>
+          <div class="proj-type">ENR · Simulation</div>
+        </div>
+      </div>
+
+      <div class="proj-item reveal">
+        <div class="proj-num">04</div>
+        <div class="proj-body">
+          <div class="proj-year">2023 · Stage</div>
+          <div class="proj-org">WEBUP — Tunisie</div>
+          <div class="proj-title">Solution IoT pour la détection intelligente d'incendie</div>
+          <div class="proj-desc">Développement d'une solution IoT dédiée à la surveillance environnementale et à la détection d'incendie. Acquisition temps réel via ESP32/STM32, MQTT et LoRa, avec implémentation d'algorithmes IA pour la détection prédictive des anomalies.</div>
+        </div>
+        <div class="proj-right">
+          <div class="proj-stack">
+            <span class="pstack">ESP32</span>
+            <span class="pstack">MQTT</span>
+            <span class="pstack">LoRa</span>
+            <span class="pstack">IA prédictive</span>
+            <span class="pstack">IoT</span>
+          </div>
+          <div class="proj-type">IoT · IA · Sécurité</div>
+        </div>
+      </div>
+
+      <div class="proj-item reveal">
+        <div class="proj-num">05</div>
+        <div class="proj-body">
+          <div class="proj-year">2022 · Stage</div>
+          <div class="proj-org">STEG — Société Tunisienne de l'Électricité et du Gaz</div>
+          <div class="proj-title">Simulation de réseaux électriques intelligents & SCADA</div>
+          <div class="proj-desc">Étude et simulation de réseaux électriques BT intelligents avec supervision SCADA. Conception et validation de convertisseurs électroniques de puissance (AC/DC, DC/DC) sous MATLAB/Simulink et LTspice. Participation à des projets Smart Grid décentralisés.</div>
+        </div>
+        <div class="proj-right">
+          <div class="proj-stack">
+            <span class="pstack">SCADA</span>
+            <span class="pstack">MATLAB</span>
+            <span class="pstack">LTspice</span>
+            <span class="pstack">AC/DC</span>
+            <span class="pstack">DC/DC</span>
+          </div>
+          <div class="proj-type">Réseau · Puissance</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMPÉTENCES ═══ -->
+<section id="competences">
+  <div class="s-inner">
+    <div class="s-label"><div class="s-label-line"></div>Compétences</div>
+    <h2 class="s-title">Ma boîte à <em>outils</em></h2>
+    <div class="skills-mega reveal">
+
+      <div class="sk-card">
+        <div class="sk-card-icon">💻</div>
+        <div class="sk-card-title">Programmation</div>
+        <div class="sk-card-sub">Langages utilisés sur des projets réels</div>
+        <div class="sk-chips">
+          <span class="sk-chip">Python</span>
+          <span class="sk-chip">C</span>
+          <span class="sk-chip">C++</span>
+          <span class="sk-chip">MATLAB</span>
+        </div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-card-icon">📐</div>
+        <div class="sk-card-title">Simulation & Modélisation</div>
+        <div class="sk-card-sub">Outils de conception et validation</div>
+        <div class="sk-chips">
+          <span class="sk-chip">Simulink</span>
+          <span class="sk-chip">LTspice</span>
+          <span class="sk-chip">PVsyst</span>
+          <span class="sk-chip">Arcadia</span>
+          <span class="sk-chip">Capella</span>
+        </div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-card-icon">🔌</div>
+        <div class="sk-card-title">Systèmes embarqués</div>
+        <div class="sk-card-sub">Microcontrôleurs & plateformes</div>
+        <div class="sk-chips">
+          <span class="sk-chip">STM32</span>
+          <span class="sk-chip">ESP32</span>
+          <span class="sk-chip">FPGA</span>
+          <span class="sk-chip">ROS</span>
+          <span class="sk-chip">Linux embarqué</span>
+        </div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-card-icon">📡</div>
+        <div class="sk-card-title">Communication & IoT</div>
+        <div class="sk-card-sub">Protocoles industriels et sans fil</div>
+        <div class="sk-chips">
+          <span class="sk-chip">MQTT</span>
+          <span class="sk-chip">LoRa</span>
+          <span class="sk-chip">ZigBee</span>
+          <span class="sk-chip">UART</span>
+          <span class="sk-chip">SPI</span>
+          <span class="sk-chip">I2C</span>
+          <span class="sk-chip">Wi-Fi</span>
+          <span class="sk-chip">Bluetooth</span>
+        </div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-card-icon">⚡</div>
+        <div class="sk-card-title">Électronique de puissance</div>
+        <div class="sk-card-sub">Convertisseurs & contrôle</div>
+        <div class="sk-chips">
+          <span class="sk-chip">AC/DC</span>
+          <span class="sk-chip">DC/DC</span>
+          <span class="sk-chip">PWM</span>
+          <span class="sk-chip">MPPT</span>
+          <span class="sk-chip">Régulation</span>
+          <span class="sk-chip">PCB design</span>
+        </div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-card-icon">📊</div>
+        <div class="sk-card-title">Data & Supervision</div>
+        <div class="sk-card-sub">Analyse et monitoring énergétique</div>
+        <div class="sk-chips">
+          <span class="sk-chip">SCADA</span>
+          <span class="sk-chip">Monitoring</span>
+          <span class="sk-chip">Smart Grid</span>
+          <span class="sk-chip">Altium Designer</span>
+          <span class="sk-chip">Eagle</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="soft-row reveal" style="margin-top:2rem">
+      <div class="soft-card">
+        <div class="soft-icon">🎯</div>
+        <div class="soft-title">Rigueur technique</div>
+        <div class="soft-desc">Validation, conformité et soin du détail sur chaque projet</div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon">🔄</div>
+        <div class="soft-title">Adaptabilité</div>
+        <div class="soft-desc">À l'aise aussi bien sur le terrain qu'en simulation</div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon">🤝</div>
+        <div class="soft-title">Travail en équipe</div>
+        <div class="soft-desc">Expériences en laboratoire, agences et entreprises diverses</div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon">🌍</div>
+        <div class="soft-title">Mobilité internationale</div>
+        <div class="soft-desc">Tunisie, France — ouverte à toute opportunité en Europe</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARCOURS ═══ -->
+<section id="parcours">
+  <div class="s-inner">
+    <div class="s-label"><div class="s-label-line"></div>Parcours professionnel</div>
+    <h2 class="s-title">Mon <em>histoire</em></h2>
+    <div class="timeline-wrap reveal">
+      <div class="tl-line"></div>
+
+      <div class="tl-entry">
+        <div class="tl-dot">⚡</div>
+        <div class="tl-content">
+          <div class="tl-period">Mars – Sept. 2026</div>
+          <div class="tl-title">Contrôle & supervision d'un système multi-sources</div>
+          <div class="tl-where">Foufusa Engineering & Services · Tunisie / France</div>
+          <ul class="tl-bullets">
+            <li>Système hybride PV + éolien + stockage batterie</li>
+            <li>Algorithmes MPPT et régulation bus DC temps réel</li>
+            <li>Simulation et analyse sous MATLAB/Simulink</li>
+          </ul>
+          <div class="tl-badges"><span class="tl-badge">Smart Grid</span><span class="tl-badge">MPPT</span><span class="tl-badge">Simulink</span></div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot">🦾</div>
+        <div class="tl-content">
+          <div class="tl-period">2024</div>
+          <div class="tl-title">Prothèse intelligente avec supervision temps réel</div>
+          <div class="tl-where">Laboratoire d'Ingénierie des Systèmes de Versailles · France</div>
+          <ul class="tl-bullets">
+            <li>Interface homme-machine et supervision embarquée</li>
+            <li>Capteurs IMU + Bluetooth via STM32</li>
+            <li>MQTT & LoRa sous ROS pour la transmission des données</li>
+          </ul>
+          <div class="tl-badges"><span class="tl-badge">STM32</span><span class="tl-badge">ROS</span><span class="tl-badge">IoT</span><span class="tl-badge">Médical</span></div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot">☀️</div>
+        <div class="tl-content">
+          <div class="tl-period">2023</div>
+          <div class="tl-title">Ingénieure efficacité énergétique & ENR</div>
+          <div class="tl-where">ANME · Tunisie</div>
+          <ul class="tl-bullets">
+            <li>Dimensionnement installation PV raccordée réseau 34 kW</li>
+            <li>Analyse et optimisation des performances sous PVsyst</li>
+            <li>Validation technique et conformité énergétique</li>
+          </ul>
+          <div class="tl-badges"><span class="tl-badge">PVsyst</span><span class="tl-badge">ENR</span><span class="tl-badge">Audit</span></div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot">🔥</div>
+        <div class="tl-content">
+          <div class="tl-period">2023</div>
+          <div class="tl-title">IoT & Systèmes Intelligents — Détection d'Incendie</div>
+          <div class="tl-where">WEBUP · Tunisie</div>
+          <ul class="tl-bullets">
+            <li>Solution IoT pour surveillance environnementale</li>
+            <li>Acquisition temps réel ESP32/STM32 + MQTT + LoRa</li>
+            <li>Algorithmes IA pour la détection prédictive d'anomalies</li>
+          </ul>
+          <div class="tl-badges"><span class="tl-badge">ESP32</span><span class="tl-badge">LoRa</span><span class="tl-badge">IA</span></div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot">🔋</div>
+        <div class="tl-content">
+          <div class="tl-period">2022</div>
+          <div class="tl-title">Ingénieure Systèmes Électriques & Smart Grid</div>
+          <div class="tl-where">STEG · Tunisie</div>
+          <ul class="tl-bullets">
+            <li>Simulation réseaux électriques BT avec SCADA</li>
+            <li>Convertisseurs de puissance sous MATLAB/LTspice</li>
+            <li>Projets Smart Grid décentralisés</li>
+          </ul>
+          <div class="tl-badges"><span class="tl-badge">SCADA</span><span class="tl-badge">LTspice</span><span class="tl-badge">Puissance</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FORMATION ═══ -->
+<section id="formation">
+  <div class="s-inner">
+    <div class="s-label"><div class="s-label-line"></div>Formation</div>
+    <h2 class="s-title">Mon <em>parcours académique</em></h2>
+
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-flag">🇫🇷</div>
+        <div class="edu-year">2025 — Présent</div>
+        <div class="edu-degree">Master 2 — Systèmes Électriques pour l'Énergie et la Mobilité (SEEM)</div>
+        <div class="edu-school">École Normale Supérieure Paris-Saclay</div>
+        <div class="edu-city">Paris, France</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-flag">🇫🇷</div>
+        <div class="edu-year">2024 — 2025</div>
+        <div class="edu-degree">Master 1 — Électronique, Énergie Électrique et Automatique</div>
+        <div class="edu-school">Université de Saint-Quentin-en-Yvelines</div>
+        <div class="edu-city">Paris, France</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-flag">🇹🇳</div>
+        <div class="edu-year">2019 — 2023</div>
+        <div class="edu-degree">Licence — Électronique, Électrotechnique et Automatique</div>
+        <div class="edu-school">École Nationale d'Ingénieurs de Sfax</div>
+        <div class="edu-city">Sfax, Tunisie</div>
+        <div class="edu-award">🏆 Prix Présidentiel en Technologie</div>
+      </div>
+    </div>
+
+    <div style="margin-top:3.5rem">
+      <div class="s-label" style="margin-bottom:1.5rem"><div class="s-label-line"></div>Certifications</div>
+      <div class="certs-row reveal">
+        <div class="cert-card">
+          <div class="cert-ico">☁️</div>
+          <div class="cert-name">AWS Certified Cloud Practitioner</div>
+          <div class="cert-by">Amazon Web Services</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-ico">🔷</div>
+          <div class="cert-name">Azure Fundamentals AZ-900</div>
+          <div class="cert-by">Microsoft</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-ico">🤖</div>
+          <div class="cert-name">Azure AI Fundamentals AI-900</div>
+          <div class="cert-by">Microsoft</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-ico">🟢</div>
+          <div class="cert-name">Getting Started with AI on Jetson Nano</div>
+          <div class="cert-by">NVIDIA Deep Learning Institute</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem">
+      <div class="s-label" style="margin-bottom:1.5rem"><div class="s-label-line"></div>Langues</div>
+      <div class="lang-row reveal">
+        <div class="lang-card">
+          <div class="lang-f">🇹🇳</div>
+          <div class="lang-n">Arabe</div>
+          <div class="lang-l">Maternelle</div>
+          <div class="lang-dots"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-f">🇫🇷</div>
+          <div class="lang-n">Français</div>
+          <div class="lang-l">Professionnel</div>
+          <div class="lang-dots"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld"></div></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-f">🇬🇧</div>
+          <div class="lang-n">Anglais</div>
+          <div class="lang-l">B1</div>
+          <div class="lang-dots"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld"></div><div class="ld"></div></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-f">🇩🇪</div>
+          <div class="lang-n">Allemand</div>
+          <div class="lang-l">B1</div>
+          <div class="lang-dots"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld"></div><div class="ld"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="s-inner">
+    <div class="contact-wrap">
+      <div class="contact-left reveal">
+        <div class="s-label"><div class="s-label-line"></div>Contact</div>
+        <h2 class="s-title">Parlons de votre<br><em>prochain projet</em></h2>
+        <p>Je suis disponible pour des opportunités en ingénierie des systèmes électriques, Smart Grid, IoT ou énergie renouvelable. N'hésitez pas à me contacter !</p>
+        <div class="contact-avail">
+          <div class="avail-dot"></div>
+          <div class="avail-text">
+            <div class="avail-title">Disponible dès Octobre 2026</div>
+            <div class="avail-sub">Île-de-France · Mobilité possible</div>
+          </div>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:jihenguerchi@gmail.com" class="cl-link">
+            <div class="cl-ico">✉️</div>
+            <div><div class="cl-label">Email</div><div class="cl-val">jihenguerchi@gmail.com</div></div>
+            <span class="cl-arrow">→</span>
+          </a>
+          <a href="tel:+33609450592" class="cl-link">
+            <div class="cl-ico">📞</div>
+            <div><div class="cl-label">Téléphone</div><div class="cl-val">+33 06 09 45 05 92</div></div>
+            <span class="cl-arrow">→</span>
+          </a>
+          <a href="https://github.com/jihenguerchi" target="_blank" class="cl-link">
+            <div class="cl-ico">💻</div>
+            <div><div class="cl-label">GitHub</div><div class="cl-val">github.com/jihenguerchi</div></div>
+            <span class="cl-arrow">→</span>
+          </a>
+          <a href="#" class="cl-link">
+            <div class="cl-ico">📍</div>
+            <div><div class="cl-label">Localisation</div><div class="cl-val">Île-de-France, France</div></div>
+            <span class="cl-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-right reveal">
+        <div class="int-section">
+          <div class="int-title">Centres d'intérêt</div>
+          <div class="int-tags">
+            <span class="int-tag">⚡ Transition énergétique</span>
+            <span class="int-tag">🌱 Développement durable</span>
+            <span class="int-tag">🤖 IA appliquée à l'énergie</span>
+            <span class="int-tag">🛰️ Systèmes embarqués avancés</span>
+            <span class="int-tag">☁️ Cloud & Edge computing</span>
+            <span class="int-tag">🔬 Recherche appliquée</span>
+          </div>
+        </div>
+        <div style="margin-top:2rem">
+          <div class="int-title">Ce que je recherche</div>
+          <div class="values-grid">
+            <div class="val-card">
+              <div class="val-icon">🎯</div>
+              <div class="val-name">Projets à impact</div>
+              <div class="val-desc">Systèmes énergétiques concrets, à fort enjeu sociétal</div>
+            </div>
+            <div class="val-card">
+              <div class="val-icon">🚀</div>
+              <div class="val-name">Innovation</div>
+              <div class="val-desc">Technologies de pointe, R&D, prototypage avancé</div>
+            </div>
+            <div class="val-card">
+              <div class="val-icon">🌍</div>
+              <div class="val-name">International</div>
+              <div class="val-desc">Équipes multiculturelles, mobilité Europe</div>
+            </div>
+            <div class="val-card">
+              <div class="val-icon">📈</div>
+              <div class="val-name">Croissance</div>
+              <div class="val-desc">Montée en compétence, mentoring et responsabilités</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-l">Jihen <span>Guerchi</span></div>
+  <div class="footer-r">© 2026 · Ingénieure Systèmes Électriques · Île-de-France</div>
+</footer>
+
+<script>
+// LOADER
+const loaderBar=document.getElementById('loaderBar');
+const loader=document.getElementById('loader');
+let p=0;
+const iv=setInterval(()=>{
+  p+=Math.random()*18;
+  if(p>=100){p=100;clearInterval(iv);setTimeout(()=>loader.classList.add('done'),400)}
+  loaderBar.style.width=p+'%';
+},80);
+
+// CURSOR
+const cur=document.getElementById('cur');
+const curRing=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  curRing.style.left=rx+'px';curRing.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}animRing();
+document.querySelectorAll('a,button,.proj-item,.sk-card,.lang-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>curRing.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>curRing.classList.remove('hov'));
+});
+
+// NAV + PROGRESS + BTT
+const nav=document.getElementById('nav');
+const prog=document.getElementById('prog');
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{
+  const st=window.scrollY;
+  const sh=document.body.scrollHeight-window.innerHeight;
+  prog.style.width=(st/sh*100)+'%';
+  nav.classList.toggle('sticky',st>80);
+  btt.classList.toggle('show',st>400);
+});
+
+// REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// SKILL BARS
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.sm-fill').forEach(b=>{
+        b.style.width=b.dataset.w;
+      });
+    }
+  });
+},{threshold:0.3});
+const ml=document.getElementById('meterList');
+if(ml)barObs.observe(ml);
+</script>
+</body>
+</html>
